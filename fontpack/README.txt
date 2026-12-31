@@ -1,4 +1,4 @@
-SIX MASTER FONTS, version 2.8
+SIX MASTER FONTS, version 2.9
 
 desktop-ttf   install these on Windows or Mac (TTF)
 web-woff2     smaller files for web apps (WOFF2)

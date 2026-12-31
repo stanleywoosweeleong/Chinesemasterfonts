@@ -8,7 +8,7 @@ from fontTools.ttLib import TTFont
 from fontTools import subset
 r=Path(__file__).parent;U="https://stanleywoosweeleong.github.io/Chinesemasterfonts/"
 F={"yan":"YanZhenqing","ou":"OuyangXun","liu":"LiuGongquan","zhao":"ZhaoMengfu","wang":"WangXizhi","su":"SuShi"}
-MV={"yan":5,"ou":5,"liu":5,"zhao":7,"wang":6,"su":6}   # number in more/<key>-<n>.woff2: raise it when that font changes
+MV={"yan":6,"ou":6,"liu":6,"zhao":8,"wang":7,"su":7}   # number in more/<key>-<n>.woff2: raise it when that font changes
 TPL='''<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict>
