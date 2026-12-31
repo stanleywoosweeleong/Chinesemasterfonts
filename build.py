@@ -1,0 +1,59 @@
+#!/usr/bin/env python3
+"""Build the font installer (python3 build.py). files/*.ttf are the fonts; the
+iPhone profiles in files/*.mobileconfig and index.html are made here."""
+import json,uuid,base64
+from pathlib import Path
+import qrcode
+from fontTools.ttLib import TTFont
+from fontTools import subset
+r=Path(__file__).parent;U="https://stanleywoosweeleong.github.io/Chinesemasterfonts/"
+F={"yan":"YanZhenqing","ou":"OuyangXun","liu":"LiuGongquan","zhao":"ZhaoMengfu","wang":"WangXizhi","su":"SuShi"}
+TPL='''<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>PayloadContent</key><array><dict>
+<key>Font</key><data>@DATA@</data>
+<key>Name</key><string>@NAME@</string>
+<key>PayloadDisplayName</key><string>@NAME@</string>
+<key>PayloadIdentifier</key><string>@ID@.font</string>
+<key>PayloadType</key><string>com.apple.font</string>
+<key>PayloadUUID</key><string>@U1@</string>
+<key>PayloadVersion</key><integer>1</integer>
+</dict></array>
+<key>PayloadDescription</key><string>這個描述檔只有一套字體，沒有其他設定。</string>
+<key>PayloadDisplayName</key><string>@NAME@</string>
+<key>PayloadIdentifier</key><string>@ID@</string>
+<key>PayloadOrganization</key><string>Woo Brothers</string>
+<key>PayloadRemovalDisallowed</key><false/>
+<key>PayloadType</key><string>Configuration</string>
+<key>PayloadUUID</key><string>@U2@</string>
+<key>PayloadVersion</key><integer>1</integer>
+</dict></plist>
+'''
+D=json.loads((r/"src/pens.json").read_text(encoding="utf-8"));P={};has=None;base=None;X=json.loads((r/"src/text.json").read_text(encoding="utf-8"));(r/"more").mkdir(exist_ok=True)
+for k,n in F.items():
+    f=r/f"files/{n}-Bible.ttf";b=f.read_bytes();c=set(TTFont(f).getBestCmap());has=c if has is None else has&c;q=set(TTFont(r/f"fonts/{k}-{D[k]['ver']}.woff2").getBestCmap());base=q if base is None else base&q
+    name=D[k]["zh"]+"聖經體";i=f"io.github.stanleywoosweeleong.font.{n}Bible";x=TPL
+    for a,v in {"@DATA@":base64.b64encode(b).decode(),"@NAME@":name,"@ID@":i,"@U1@":str(uuid.uuid5(uuid.NAMESPACE_URL,i+".font")).upper(),"@U2@":str(uuid.uuid5(uuid.NAMESPACE_URL,i)).upper()}.items():x=x.replace(a,v)
+    m=r/f"files/{n}-Bible.mobileconfig";m.write_text(x,encoding="utf-8")
+    P[k]={"zh":D[k]["zh"],"name":name,"file":n+"-Bible","ver":D[k]["ver"],"own":D[k]["own"]+X["own"][k],"lw":X["lw"][k],"ttf":len(b),"mc":m.stat().st_size,"d":D[k]["d"]}
+base={c for c in base if c>126}
+for k,n in F.items():          # everyday characters, figures and letters, as a second web font
+    f=TTFont(r/f"files/{n}-Bible.ttf");o=subset.Options();o.layout_features=[];o.notdef_outline=True;z=subset.Subsetter(o);z.populate(unicodes=has-base);z.subset(f);f.flavor="woff2";f.save(r/f"more/{k}-2.woff2")
+pic=(r/"src/pic.js").read_text(encoding="utf-8")
+q=qrcode.QRCode(border=2,error_correction=qrcode.constants.ERROR_CORRECT_M);q.add_data(U);q.make();M=q.get_matrix()
+qr=f'<svg viewBox="0 0 {len(M)} {len(M)}" role="img" aria-label="QR" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="#fff"/><path fill="#000" d="'+"".join(f"M{x} {y}h1v1h-1z" for y,R in enumerate(M) for x,v in enumerate(R) if v)+'"/></svg>'
+tpl="`"+TPL.replace("@DATA@","${data}").replace("@NAME@","${esc(name)}").replace("@ID@","${id}").replace("@U1@","${uuid()}").replace("@U2@","${uuid()}")+"`"
+h=(r/"src/page.html").read_text(encoding="utf-8");dump=lambda o:json.dumps(o,ensure_ascii=False,separators=(",",":"))
+for a,b in {"__PENS__":dump(P),'"__HAS__"':dump("".join(chr(c) for c in sorted(base))),'"__MORE__"':dump("".join(chr(c) for c in sorted(has-base) if c>32)),'"__SIMP__"':dump(X["simp"]),"__FIX__":dump(X["fix"]),"__NUM__":f"{sum(0x4e00<=c<=0x9fff for c in has):,}","__PIC__":pic,"__ZIP__":str(round((r/"fontpack/SixMasters-Bible-fonts.zip").stat().st_size/1048576)),"__QR__":qr,"__TPL__":tpl}.items():
+    assert h.count(a)==1,a
+    h=h.replace(a,b)
+(r/"index.html").write_text(f'''<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>書法字體安裝</title><meta name="description" content="把六大書法家的字體裝進 iPhone，或寫字成圖用 WhatsApp 傳送。免費。Woo Brothers 製作。">
+<meta name="theme-color" content="#231A15"><meta property="og:type" content="website"><meta property="og:url" content="{U}"><meta property="og:title" content="書法字體安裝"><meta property="og:description" content="把六大書法家的字體裝進手機。免費。"><meta property="og:image" content="{U}icons/font-installer-preview.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icons/font-installer-icon-192.png"><link rel="apple-touch-icon" href="icons/font-installer-apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="字體安裝">
+</head><body>
+{h}</body></html>
+''',encoding="utf-8")
+print("ok",{k:(p["ttf"],p["mc"]) for k,p in P.items()})
