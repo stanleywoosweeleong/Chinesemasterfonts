@@ -10,7 +10,7 @@ Six computer fonts made from the writing of 顏真卿, 歐陽詢, 柳公權, 趙
 | YanZhenqing Master | 顏真卿書體 | 863, plus 232 by 何紹基 |
 | OuyangXun Master | 歐陽詢書體 | 527 |
 | LiuGongquan Master | 柳公權書體 | 531 |
-| ZhaoMengfu Master | 趙孟頫書體 | 718 |
+| ZhaoMengfu Master | 趙孟頫書體 | 679 |
 | WangXizhi Master | 王羲之書體 | 636 |
 | SuShi Master | 蘇軾書體 | 309, plus 9 by 文徵明 |
 
