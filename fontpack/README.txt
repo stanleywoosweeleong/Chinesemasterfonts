@@ -1,4 +1,4 @@
-SIX MASTER FONTS, version 2.3
+SIX MASTER FONTS, version 2.4
 
 desktop-ttf   install these on Windows or Mac (TTF)
 web-woff2     smaller files for web apps (WOFF2)
@@ -9,7 +9,7 @@ FONT NAMES (as shown in font menus)
   LiuGongquan Master  柳公權書體   531 own characters
   ZhaoMengfu Master   趙孟頫書體   718 own characters
   WangXizhi Master    王羲之書體   636 own characters
-  SuShi Master        蘇軾書體   311 own characters, plus 9 by Wen Zhengming
+  SuShi Master        蘇軾書體   309 own characters, plus 9 by Wen Zhengming
 
 INSTALL
   Windows: select the six TTF files, right-click, Install. Restart Word.

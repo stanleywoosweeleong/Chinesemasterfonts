@@ -12,7 +12,7 @@ Six computer fonts made from the writing of 顏真卿, 歐陽詢, 柳公權, 趙
 | LiuGongquan Master | 柳公權書體 | 531 |
 | ZhaoMengfu Master | 趙孟頫書體 | 718 |
 | WangXizhi Master | 王羲之書體 | 636 |
-| SuShi Master | 蘇軾書體 | 311, plus 9 by 文徵明 |
+| SuShi Master | 蘇軾書體 | 309, plus 9 by 文徵明 |
 
 Each font has about 5,400 traditional characters, Chinese punctuation, numbers and English letters. The rest of the characters were assembled from strokes and parts of the same master's works, so they are not his own writing. The numbers and letters are drawn to match. `fontpack/own-characters.txt` lists every original character, and `fontpack/README.txt` gives the sources and credits. Keep both with the fonts when you share them.
 
