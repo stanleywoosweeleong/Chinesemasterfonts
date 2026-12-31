@@ -8,6 +8,7 @@ from fontTools.ttLib import TTFont
 from fontTools import subset
 r=Path(__file__).parent;U="https://stanleywoosweeleong.github.io/Chinesemasterfonts/"
 F={"yan":"YanZhenqing","ou":"OuyangXun","liu":"LiuGongquan","zhao":"ZhaoMengfu","wang":"WangXizhi","su":"SuShi"}
+MV={"su":3}   # number in more/<key>-<n>.woff2: raise it when that font changes
 TPL='''<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict>
@@ -36,10 +37,10 @@ for k,n in F.items():
     name=D[k]["zh"]+"書體";i=f"io.github.stanleywoosweeleong.font.{n}Master";x=TPL
     for a,v in {"@DATA@":base64.b64encode(b).decode(),"@NAME@":name,"@ID@":i,"@U1@":str(uuid.uuid5(uuid.NAMESPACE_URL,i+".font")).upper(),"@U2@":str(uuid.uuid5(uuid.NAMESPACE_URL,i)).upper()}.items():x=x.replace(a,v)
     m=r/f"files/{n}-Master.mobileconfig";m.write_text(x,encoding="utf-8")
-    P[k]={"zh":D[k]["zh"],"name":name,"file":n+"-Master","ver":D[k]["ver"],"src":D[k]["src"],"own":D[k]["own"]+X["own"][k],"lw":X["lw"][k],"ttf":len(b),"mc":m.stat().st_size,"d":D[k]["d"]}
+    P[k]={"zh":D[k]["zh"],"name":name,"file":n+"-Master","ver":D[k]["ver"],"src":D[k]["src"],"own":D[k]["own"]+X["own"][k],"lw":X["lw"][k],"more":MV.get(k,2),"ttf":len(b),"mc":m.stat().st_size,"d":D[k]["d"]}
 base={c for c in base if c>126}
 for k,n in F.items():          # everyday characters, figures and letters, as a second web font
-    f=TTFont(r/f"files/{n}-Master.ttf");o=subset.Options();o.layout_features=[];o.notdef_outline=True;z=subset.Subsetter(o);z.populate(unicodes=has-base);z.subset(f);f.flavor="woff2";f.save(r/f"more/{k}-2.woff2")
+    f=TTFont(r/f"files/{n}-Master.ttf");o=subset.Options();o.layout_features=[];o.notdef_outline=True;z=subset.Subsetter(o);z.populate(unicodes=has-base);z.subset(f);f.flavor="woff2";f.save(r/f"more/{k}-{MV.get(k,2)}.woff2")
 pic=(r/"src/pic.js").read_text(encoding="utf-8")
 q=qrcode.QRCode(border=2,error_correction=qrcode.constants.ERROR_CORRECT_M);q.add_data(U);q.make();M=q.get_matrix()
 qr=f'<svg viewBox="0 0 {len(M)} {len(M)}" role="img" aria-label="QR" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="#fff"/><path fill="#000" d="'+"".join(f"M{x} {y}h1v1h-1z" for y,R in enumerate(M) for x,v in enumerate(R) if v)+'"/></svg>'

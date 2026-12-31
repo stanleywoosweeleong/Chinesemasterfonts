@@ -1,4 +1,4 @@
-SIX MASTER FONTS, version 2.1
+SIX MASTER FONTS, version 2.2
 
 desktop-ttf   install these on Windows or Mac (TTF)
 web-woff2     smaller files for web apps (WOFF2)
@@ -9,7 +9,7 @@ FONT NAMES (as shown in font menus)
   LiuGongquan Master  柳公權書體   531 own characters
   ZhaoMengfu Master   趙孟頫書體   695 own characters
   WangXizhi Master    王羲之書體   547 own characters
-  SuShi Master        蘇軾書體   153 own characters
+  SuShi Master        蘇軾書體   379 own characters, plus 9 by Wen Zhengming
 
 INSTALL
   Windows: select the six TTF files, right-click, Install. Restart Word.
@@ -39,7 +39,8 @@ WHERE THE CHARACTERS COME FROM
   Liu Gongquan: Shence Army Stele and Xuanmi Pagoda Stele, rubbings.
   Zhao Mengfu: Epitaph of Zhang, handscroll, Palace Museum; Luoshen Fu, handscroll.
   Wang Xizhi: Preface to the Sacred Teaching, assembled from his writing in 672, TB-1364.
-  Su Shi: Hanshi Tie; Biaozhong Temple Stele, TB-687.
+  Su Shi: Red Cliff Rhapsody (Chibi Fu), handscroll, National Palace Museum, Taipei, open data,
+    modified; its first 36 characters were added by Wen Zhengming. Hanshi Tie; Biaozhong Temple Stele, TB-687.
   TB numbers: Tokyo National Museum, via ColBase (https://colbase.nich.go.jp/), modified.
 
   Letter and number shapes start from the Hershey fonts.

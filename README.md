@@ -12,7 +12,7 @@ Six computer fonts made from the writing of 顏真卿, 歐陽詢, 柳公權, 趙
 | LiuGongquan Master | 柳公權書體 | 531 |
 | ZhaoMengfu Master | 趙孟頫書體 | 695 |
 | WangXizhi Master | 王羲之書體 | 547 |
-| SuShi Master | 蘇軾書體 | 153 |
+| SuShi Master | 蘇軾書體 | 379, plus 9 by 文徵明 |
 
 Each font has about 5,400 traditional characters, Chinese punctuation, numbers and English letters. The rest of the characters were assembled from strokes and parts of the same master's works, so they are not his own writing. The numbers and letters are drawn to match. `fontpack/own-characters.txt` lists every original character, and `fontpack/README.txt` gives the sources and credits. Keep both with the fonts when you share them.
 
@@ -24,4 +24,4 @@ Each font has about 5,400 traditional characters, Chinese punctuation, numbers a
 - `s2t.js` opencc-js, simplified to traditional; licence in `s2t-LICENSE.txt`
 - `sw.js` updates itself, no version to bump
 
-**To change a font:** replace the TTF in `files/`, the WOFF2 in `fonts/` and the zip. Give the changed web font a new number (`ver` in `src/pens.json`, and the `-2` for `more/` in `build.py` and `src/page.html`). Then build. The profile IDs must stay the same, so that a new font replaces the old one on an iPhone.
+**To change a font:** replace the TTF in `files/`, the WOFF2 in `fonts/` and the zip. Give the changed web font a new number (`ver` in `src/pens.json`, and `MV` in `build.py` for `more/`). Then build. The profile IDs must stay the same, so that a new font replaces the old one on an iPhone.
