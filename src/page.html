@@ -62,15 +62,14 @@ details{border-top:2px solid var(--line);padding-top:12px}summary{font-weight:70
 
 <section data-for="pc"><h2>裝進電腦</h2><a class="go" id="dlP" download></a>
  <p><b>Windows：</b>打開下載的檔案，點左上角「安裝」。</p><p><b>Mac：</b>按兩下下載的檔案，點「安裝」。</p><p>然後重新打開 Word，選「<span class="nm"></span>」。</p>
- <a class="go alt" href="fontpack/SixMasters-Bible-fonts.zip" download>下載六家字體包（約 __ZIP__ MB）</a><p>字體包有全部六家的字體，也有製作網頁用的字體檔。下載後先解壓縮，再安裝。</p></section>
+ <a class="go alt" href="fontpack/Six-Master-Fonts.zip" download>下載六家字體包（約 __ZIP__ MB）</a><p>字體包有全部六家的字體，也有製作網頁用的字體檔。下載後先解壓縮，再安裝。</p></section>
 
 <section><h2>寫字成圖</h2><p>不用安裝。寫幾個字，做成圖片，用 WhatsApp 傳出去。簡體字會自動轉成繁體。</p>
- <textarea id="tx" maxlength="160" aria-label="要寫的字">上帝愛世人</textarea><p id="tc" class="good" role="status" hidden></p><p id="miss" class="bad" role="status" hidden></p>
+ <textarea id="tx" maxlength="160" aria-label="要寫的字">平安喜樂</textarea><p id="tc" class="good" role="status" hidden></p><p id="miss" class="bad" role="status" hidden></p>
  <div class="g g2" role="group" aria-label="排版"><button type="button" class="b" data-dir="v">豎排</button><button type="button" class="b" data-dir="h">橫排</button></div>
  <img id="pv" alt="你寫的字"><p id="pvM" role="status" hidden></p><button type="button" class="go gr" id="snd">傳送圖片</button></section>
 
-<details><summary>字體裏有甚麼字</summary><div><p>每套字體約有 __NUM__ 個繁體字，包括和合本聖經的全部用字和日常用字，還有標點、數字和英文字母。簡體字不在字體裏；「寫字成圖」會自動轉成繁體。</p><p>數字和英文字母不是書法家寫的，是按他的筆畫粗細另外畫的。</p><p id="ownN"></p><p>字的來源，請看<a href="https://stanleywoosweeleong.github.io/ChineseBible/">書法聖經</a>裏的「字的來源」。</p></div></details>
-<a class="go alt" href="https://stanleywoosweeleong.github.io/ChineseBible/">回到書法聖經</a>
+<details><summary>字體裏有甚麼字</summary><div><p>每套字體約有 __NUM__ 個繁體字，包括日常用字和許多古書用字，還有標點、數字和英文字母。簡體字不在字體裏；「寫字成圖」會自動轉成繁體。</p><p>數字和英文字母不是書法家寫的，是按他的筆畫粗細另外畫的。</p><p id="ownN"></p><p><b>字的來源</b></p><div id="src" class="g"></div><p>東京國立博物館的圖片取自 ColBase（https://colbase.nich.go.jp），已裁切並改製成字體。部分字的筆畫位置參考 Make Me a Hanzi 與 CJKVI-IDS。</p></div></details>
 <p class="wb-row">更多軟件：<a class="wb-link" href="https://woobrothers.my/" translate="no">Woo Brothers · woobrothers.my</a></p>
 </main>
 <!-- share box: Woo Brothers standard, the same parts and order as the sibling apps -->
@@ -120,6 +119,7 @@ $("shareCopy").onclick=async()=>{try{await navigator.clipboard.writeText(URL_);t
 $("shareMore").onclick=()=>navigator.share({title:document.title,text:MSG,url:URL_}).catch(()=>{});
 $("cp").onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(URL_);b.textContent="已複製，請打開 Safari 貼上"}catch(x){b.textContent=URL_}};
 $("ownN").textContent="書法家原字的數目："+Object.values(PENS).map(p=>p.zh+" "+p.own).join("、")+"。其餘的字用同一來源的筆畫拼成。";
+$("src").innerHTML=Object.values(PENS).map(p=>`<p><b>${p.zh}：</b>${p.src}</p>`).join("");
 /* a person's own font, wrapped in a profile on the phone itself */
 function names(b){const v=new DataView(b),m=v.getUint32(0);if(m===0x74746366)throw Error("這是字體集（.ttc），請選單一的 .ttf 或 .otf 檔。");if(![0x00010000,0x4F54544F,0x74727565].includes(m))throw Error("這不是 .ttf 或 .otf 字體檔。");
  const n=v.getUint16(4);let o=0;for(let i=0;i<n;i++){const p=12+i*16;if(v.getUint32(p)===0x6E616D65)o=v.getUint32(p+8)}if(!o)throw Error("這個字體檔沒有名稱，不能安裝。");

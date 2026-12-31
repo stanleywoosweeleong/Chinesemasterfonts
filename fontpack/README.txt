@@ -1,28 +1,28 @@
-SIX MASTERS BIBLE FONTS, version 2.1
+SIX MASTER FONTS, version 2.1
 
 desktop-ttf   install these on Windows or Mac (TTF)
 web-woff2     smaller files for web apps (WOFF2)
 
 FONT NAMES (as shown in font menus)
-  YanZhenqing Bible   顏真卿聖經體   863 own characters, plus 232 by He Shaoji
-  OuyangXun Bible     歐陽詢聖經體   527 own characters
-  LiuGongquan Bible   柳公權聖經體   531 own characters
-  ZhaoMengfu Bible    趙孟頫聖經體   695 own characters
-  WangXizhi Bible     王羲之聖經體   547 own characters
-  SuShi Bible         蘇軾聖經體   153 own characters
+  YanZhenqing Master  顏真卿書體   863 own characters, plus 232 by He Shaoji
+  OuyangXun Master    歐陽詢書體   527 own characters
+  LiuGongquan Master  柳公權書體   531 own characters
+  ZhaoMengfu Master   趙孟頫書體   695 own characters
+  WangXizhi Master    王羲之書體   547 own characters
+  SuShi Master        蘇軾書體   153 own characters
 
 INSTALL
   Windows: select the six TTF files, right-click, Install. Restart Word.
   Mac: double-click each TTF file, Install.
 
 WEB APP
-  @font-face{font-family:"YanZhenqing Bible";src:url("YanZhenqing-Bible.woff2") format("woff2");font-display:swap}
-  .verse{font-family:"YanZhenqing Bible","PingFang TC","Microsoft JhengHei",serif}
-  Top to bottom: .verse{writing-mode:vertical-rl}
+  @font-face{font-family:"YanZhenqing Master";src:url("YanZhenqing-Master.woff2") format("woff2");font-display:swap}
+  .text{font-family:"YanZhenqing Master","PingFang TC","Microsoft JhengHei",serif}
+  Top to bottom: .text{writing-mode:vertical-rl}
 
 WHAT THE FONTS CONTAIN
-  About 5,400 traditional characters: every character in the Chinese Union
-  Version and everyday modern Chinese. Also Chinese punctuation, forms for
+  About 5,400 traditional characters: everyday modern Chinese and many
+  characters from older books. Also Chinese punctuation, forms for
   vertical text, numbers 0-9, English letters and common signs.
   The numbers and letters are drawn to match; the masters never wrote them.
   NOT included: simplified characters and rare characters. A program shows
