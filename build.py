@@ -52,8 +52,8 @@ for a,b in {"__PENS__":dump(P),'"__HAS__"':dump("".join(chr(c) for c in sorted(b
 (r/"index.html").write_text(f'''<!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>書法字體安裝</title><meta name="description" content="把六大書法家的字體裝進 iPhone，或寫字成圖用 WhatsApp 傳送。免費。Woo Brothers 製作。">
-<meta name="theme-color" content="#231A15"><meta property="og:type" content="website"><meta property="og:url" content="{U}"><meta property="og:title" content="書法字體安裝"><meta property="og:description" content="把六大書法家的字體裝進手機。免費。"><meta property="og:image" content="{U}icons/master-fonts-preview.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icons/master-fonts-icon-192.png"><link rel="apple-touch-icon" href="icons/master-fonts-apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="字體安裝">
+<meta name="theme-color" content="#231A15"><meta property="og:type" content="website"><meta property="og:url" content="{U}"><meta property="og:title" content="書法字體安裝"><meta property="og:description" content="把六大書法家的字體裝進手機。免費。"><meta property="og:image" content="{U}icons/six-brushes-preview.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icons/six-brushes-icon-192.png"><link rel="apple-touch-icon" href="icons/six-brushes-apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="字體安裝">
 </head><body>
 {h}</body></html>
 ''',encoding="utf-8")
